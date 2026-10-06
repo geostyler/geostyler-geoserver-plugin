@@ -1,31 +1,14 @@
 (function () {
   /**
-   *  try to find CSP nonce from various places in the DOM
-  */
+   * Finds the CSP nonce on any element of the document. GeoServer 3 sets it on
+   * the script and link elements in the head, not on body elements.
+   */
   function guessNonce() {
-    var results = [];
-    var walker = document.createTreeWalker(
-      document.body,
-      NodeFilter.SHOW_ELEMENT,
-      null,
-      false
-    );
-    var node;
-    while ((node = walker.nextNode())) {
-      if (node.nonce || node.dataset.nonce) {
-        results.push({
-          tag: node.tagName,
-          id: node.id,
-          class: node.className,
-          nonce: node.nonce,
-          dataNonce: node.dataset.nonce
-        });
-      }
+    var node = document.querySelector('[nonce], [data-nonce]');
+    if (!node) {
+      return null;
     }
-    if (results.length > 0) {
-      return results[0].nonce || results[0].dataNonce;
-    }
-    return null;
+    return node.nonce || node.dataset.nonce || null;
   }
 
   /**
