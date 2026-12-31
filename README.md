@@ -15,6 +15,19 @@ To install the extension to your GeoServer just proceed as follows:
 1. Extract the contents to your `WEB-INF/lib` directory of your GeoServer installation.
 1. Restart GeoServer.
 
+### GeoServer Cloud
+
+The same jar works in [GeoServer Cloud](https://geoserver.org/geoserver-cloud/). Add it to the classpath of the
+`webui` service, for example in a directory mounted at `/opt/additional_libs`:
+
+```yaml
+  webui:
+    volumes:
+      - ./plugins:/opt/additional_libs:ro
+```
+
+The other services do not need the jar. It is tested with GeoServer Cloud 3.0.3.
+
 ## Development 🏗️
 
 Basically the plugin just includes the JavaScript resources of the GeoStyler into
