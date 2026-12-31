@@ -24,6 +24,9 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <frontend-maven-plugin.version>1.15.4</frontend-maven-plugin.version>
     <maven.deploy.skip>true</maven.deploy.skip>
+    <!-- Spring Boot version of the GeoServer Cloud release based on gs.version -->
+    <spring-boot.version>4.2.0</spring-boot.version>
+    <assertj.version>3.27.7</assertj.version>
   </properties>
 
   <!--
@@ -52,6 +55,14 @@
       <groupId>org.geoserver.web</groupId>
       <artifactId>gs-web-wms</artifactId>
       <version>${gs.version}</version>
+    </dependency>
+    <!-- for the GeoServer Cloud auto-configuration, not needed in GeoServer -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-autoconfigure</artifactId>
+      <version>${spring-boot.version}</version>
+      <scope>provided</scope>
+      <optional>true</optional>
     </dependency>
 
     <dependency>
@@ -96,6 +107,18 @@
     <dependency>
       <groupId>org.springframework</groupId>
       <artifactId>spring-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-test</artifactId>
+      <version>${spring-boot.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <version>${assertj.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
